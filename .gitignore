@@ -1,0 +1,4 @@
+/settings.local.php
+/data/*
+!/data/.gitkeep
+.DS_Store

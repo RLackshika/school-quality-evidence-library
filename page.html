@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ta-LK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Quality Indicators Library · பாடசாலைத் தரச் சுட்டிகள் நூலகம்</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="style.css?v=18">
+<script type="module" src="app.js?v=19"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<div class="nav-backdrop" id="nav-backdrop" hidden></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:sidebar.aria">
+    <div class="sidebar-top">
+      <a class="brand" href="#"><span class="mark" aria-hidden="true"></span><span><span data-i18n="brand.name"></span><small data-i18n="brand.sub"></small></span></a>
+      <button type="button" class="close sidebar-close" id="nav-close" data-i18n-attr="aria-label:nav.closeAria">×</button>
+    </div>
+    <nav id="navigation" data-i18n-attr="aria-label:nav.aria"></nav>
+    <div class="sidebar-note" id="sidebar-note"></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-start">
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="sidebar" data-i18n-attr="aria-label:nav.menuAria">
+          <span aria-hidden="true"></span>
+        </button>
+        <span id="breadcrumb"></span>
+      </div>
+      <div class="account">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.aria">
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ta" lang="ta" aria-pressed="true">தமிழ்</button>
+        </div>
+        <span id="role"></span><button id="account" type="button"></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <nav class="section-navigation" data-i18n-attr="aria-label:secnav.aria" id="section-navigation" hidden>
+        <a id="go-main" class="primary" data-i18n="go.main" hidden></a>
+        <a id="go-parent" class="secondary" data-i18n="go.parent" hidden></a>
+        <a href="#" class="secondary" id="go-indicators" data-i18n="go.all"></a>
+      </nav>
+      <section class="intro" aria-labelledby="title">
+        <div class="intro-copy">
+          <div class="intro-actions" id="intro-actions" hidden>
+            <button class="primary" id="add-section" type="button" data-i18n="btn.addSection" hidden></button>
+            <button class="primary" id="upload" type="button" data-i18n="btn.upload" hidden></button>
+          </div>
+          <h1 id="title"></h1>
+          <p id="summary"></p>
+        </div>
+        <div class="index-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+      <div id="notice" role="status"></div>
+      <section aria-labelledby="browse-title">
+        <div class="browse-head"><div><h2 id="browse-title"></h2><div class="browse-actions"><button id="rename-section" class="rename" type="button" hidden></button><button id="add-subsection" class="rename" type="button" data-i18n="btn.addSub" hidden></button><button id="delete-current-topic" class="danger-btn" type="button" data-i18n="btn.deleteSub" hidden></button></div><p id="count"></p></div>
+          <label class="search"><span aria-hidden="true" id="search-icon"></span><input id="search" type="search" data-i18n-attr="placeholder:search.placeholder;aria-label:search.aria"></label>
+        </div>
+        <div id="results"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<dialog id="login">
+  <form id="login-form">
+    <div class="dialog-head"><h2 id="login-title"></h2><button type="button" class="close" data-i18n-attr="aria-label:login.closeAria">×</button></div>
+    <p id="login-description"></p>
+    <label id="setup-field" hidden><span data-i18n="login.setupKey"></span><input name="setup_key" maxlength="200" autocomplete="off" disabled></label>
+    <label><span data-i18n="login.username"></span><input name="username" autocomplete="username" required maxlength="100"></label>
+    <label><span data-i18n="login.password"></span><input name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+    <p class="form-error" role="alert"></p>
+    <button class="primary" type="submit"></button>
+  </form>
+</dialog>
+<dialog id="upload-dialog" class="wide">
+  <form id="upload-form">
+    <div class="dialog-head"><h2 data-i18n="upload.title"></h2><button type="button" class="close" data-i18n-attr="aria-label:upload.closeAria">×</button></div>
+    <label><span data-i18n="upload.section"></span><select name="section" required></select></label>
+    <label><span data-i18n="upload.topic"></span><select name="topic" required></select></label>
+    <label><span><span data-i18n="upload.files"></span> <small data-i18n="upload.max"></small></span><span class="file-picker"><span class="file-caption" id="file-caption"></span><input name="file" type="file" accept=".pdf,application/pdf" multiple></span></label>
+    <ul id="file-list" class="file-list"></ul>
+    <p class="form-error" role="alert"></p>
+    <p id="upload-status" role="status"></p>
+    <button class="primary" type="submit" id="upload-submit"></button>
+  </form>
+</dialog>
+<dialog id="rename-dialog" aria-labelledby="rename-title">
+  <form id="rename-form">
+    <div class="dialog-head"><h2 id="rename-title"></h2><button type="button" class="close" data-i18n-attr="aria-label:rename.closeAria">×</button></div>
+    <label><span data-i18n="rename.number"></span><input name="number" maxlength="24" data-i18n-attr="placeholder:rename.numberPlaceholder"></label>
+    <label><span data-i18n="rename.nameTa"></span><input name="name" maxlength="200" lang="ta"></label>
+    <label><span data-i18n="rename.nameEn"></span><input name="name_en" maxlength="200" lang="en"></label>
+    <p data-i18n="rename.hint"></p>
+    <p class="form-error" role="alert"></p>
+    <button class="primary" type="submit"></button>
+  </form>
+</dialog>
+<dialog id="reader" aria-labelledby="reader-title">
+  <h2 id="reader-title" class="reader-sr-only" data-i18n="reader.title"></h2>
+  <div class="reader-edge">
+    <button type="button" id="book-menu-button" data-i18n-attr="aria-label:reader.menu;title:reader.menuTitle" aria-expanded="false" aria-controls="book-menu" autofocus><span aria-hidden="true"></span></button>
+  </div>
+  <div id="book-menu" class="reader-controls" data-i18n-attr="aria-label:reader.controls" role="group" hidden>
+    <p id="book-menu-page"></p>
+    <button type="button" id="book-prev" data-i18n="reader.prev" disabled></button>
+    <button type="button" id="book-next" data-i18n="reader.next" disabled></button>
+    <button type="button" id="book-fit-page" data-i18n="reader.fitPage" aria-pressed="true" disabled></button>
+    <button type="button" id="book-fit-height" data-i18n="reader.fitHeight" aria-pressed="false" disabled></button>
+    <button type="button" id="book-fit" data-i18n="reader.fitWidth" aria-pressed="false" disabled></button>
+    <button type="button" id="book-zoom-out" data-i18n="reader.zoomOut" disabled></button>
+    <button type="button" id="book-zoom-in" data-i18n="reader.zoomIn" disabled></button>
+    <a id="book-source" data-i18n="reader.source" target="_blank" rel="noopener noreferrer"></a>
+    <button type="button" class="close" data-i18n="reader.close" data-i18n-attr="aria-label:reader.close"></button>
+  </div>
+  <p id="book-status" class="reader-sr-only" role="status"></p>
+  <div id="book-viewport" tabindex="0" data-i18n-attr="aria-label:reader.pageAria">
+    <div id="book-stage" class="book-stage"></div>
+  </div>
+</dialog>
+</body>
+</html>
